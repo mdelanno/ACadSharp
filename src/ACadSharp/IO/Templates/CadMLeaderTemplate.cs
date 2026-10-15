@@ -13,6 +13,11 @@ namespace ACadSharp.IO.Templates
 
 		public IDictionary<MultiLeader.BlockAttribute, ulong> BlockAttributeHandles { get; } = new Dictionary<MultiLeader.BlockAttribute, ulong>();
 
+		/// <summary>
+		/// The block attribute being read from DXF: codes 177, 44 and 302 that follow its definition handle (330) fill it.
+		/// </summary>
+		public MultiLeader.BlockAttribute CurrentBlockAttribute { get; set; }
+
 		public ulong BlockContentHandle { get; set; }
 
 		public CadMLeaderAnnotContextTemplate CadMLeaderAnnotContextTemplate { get; set; }

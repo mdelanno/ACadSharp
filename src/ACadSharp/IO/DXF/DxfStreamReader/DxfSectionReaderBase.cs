@@ -1366,8 +1366,30 @@ internal abstract class DxfSectionReaderBase
 			case 341:
 				tmp.LeaderLineTypeHandle = this._reader.ValueAsHandle;
 				return true;
+			case 342:
+				tmp.ArrowheadHandle = this._reader.ValueAsHandle;
+				return true;
 			case 343:
 				tmp.MTextStyleHandle = this._reader.ValueAsHandle;
+				return true;
+			case 344:
+				tmp.BlockContentHandle = this._reader.ValueAsHandle;
+				return true;
+			//	Block attributes follow the block content handle (344): each one starts with its definition handle (330),
+			//	then index (177), width (44) and text (302). The owner handle (330) comes before the block content.
+			case 330 when tmp.BlockContentHandle != 0:
+				tmp.CurrentBlockAttribute = new MultiLeader.BlockAttribute();
+				tmp.CadObject.BlockAttributes.Add(tmp.CurrentBlockAttribute);
+				tmp.BlockAttributeHandles.Add(tmp.CurrentBlockAttribute, this._reader.ValueAsHandle);
+				return true;
+			case 177 when tmp.CurrentBlockAttribute != null:
+				tmp.CurrentBlockAttribute.Index = this._reader.ValueAsShort;
+				return true;
+			case 44 when tmp.CurrentBlockAttribute != null:
+				tmp.CurrentBlockAttribute.Width = this._reader.ValueAsDouble;
+				return true;
+			case 302 when tmp.CurrentBlockAttribute != null:
+				tmp.CurrentBlockAttribute.Text = this._reader.ValueAsString;
 				return true;
 			default:
 				return this.tryAssignCurrentValue(template.CadObject, map.SubClasses[tmp.CadObject.SubclassMarker]);
@@ -1394,6 +1416,15 @@ internal abstract class DxfSectionReaderBase
 					break;
 				case 340:
 					template.TextStyleHandle = this._reader.ValueAsHandle;
+					break;
+				//	Block content: the block (341), its transformation matrix (47, 16 values) and its color (93, not read).
+				case 341:
+					template.BlockRecordHandle = this._reader.ValueAsHandle;
+					break;
+				case 47:
+					template.TransformationMatrixValues.Add(this._reader.ValueAsDouble);
+					break;
+				case 93:
 					break;
 				default:
 					if (!this.tryAssignCurrentValue(contextData, map))
