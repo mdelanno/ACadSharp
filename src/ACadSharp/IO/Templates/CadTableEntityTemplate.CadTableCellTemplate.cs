@@ -36,6 +36,10 @@ internal partial class CadTableEntityTemplate
 
 			if (builder.TryGetCadObject<CadObject>(this.ValueHandle, out var cadObject))
 			{
+				if (cadObject is ACadSharp.Objects.Field field)
+				{
+					this.Cell.Contents.Add(new TableEntity.CellContent { ContentType = TableEntity.TableCellContentType.Field, Field = field });
+				}
 			}
 
 			foreach (var contentTemplate in this.ContentTemplates)
