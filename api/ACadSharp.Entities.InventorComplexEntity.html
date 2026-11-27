@@ -89,7 +89,7 @@
 
 
   <h1 id="ACadSharp_Entities_InventorComplexEntity" data-uid="ACadSharp.Entities.InventorComplexEntity" class="text-break">
-Class InventorComplexEntity  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L10"><i class="bi bi-code-slash"></i></a>
+Class InventorComplexEntity  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L11"><i class="bi bi-code-slash"></i></a>
   </h1>
 
   <div class="facts text-secondary">
@@ -102,7 +102,8 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
   <div class="markdown conceptual"></div>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public sealed class InventorComplexEntity : Entity, IEntity, IHandledCadObject, IGeometricEntity, IDxfClassDefined</code></pre>
+    <pre><code class="lang-csharp hljs">[DxfName(&quot;ACIDCOMPLEXENTITY&quot;)]
+public sealed class InventorComplexEntity : Entity, IEntity, IHandledCadObject, IGeometricEntity, IDxfClassDefined</code></pre>
   </div>
 
 
@@ -202,9 +203,6 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
       <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_Handle">CadObject.Handle</a>
     </div>
     <div>
-      <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_HasDynamicSubclass">CadObject.HasDynamicSubclass</a>
-    </div>
-    <div>
       <a class="xref" href="ACadSharp.CadObject.html#ACadSharp_CadObject_Owner">CadObject.Owner</a>
     </div>
     <div>
@@ -263,6 +261,37 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
 
 
 
+  <h2 class="section" id="constructors">Constructors
+</h2>
+
+
+  <a id="ACadSharp_Entities_InventorComplexEntity__ctor_" data-uid="ACadSharp.Entities.InventorComplexEntity.#ctor*"></a>
+
+  <h3 id="ACadSharp_Entities_InventorComplexEntity__ctor" data-uid="ACadSharp.Entities.InventorComplexEntity.#ctor">
+  InventorComplexEntity()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Creates an entity without a decoded Inventor payload.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public InventorComplexEntity()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
   <h2 class="section" id="fields">Fields
 </h2>
 
@@ -270,7 +299,7 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
 
   <h3 id="ACadSharp_Entities_InventorComplexEntity_DxfName" data-uid="ACadSharp.Entities.InventorComplexEntity.DxfName">
   DxfName
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L12"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L14"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -301,11 +330,43 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
 </h2>
 
 
+  <a id="ACadSharp_Entities_InventorComplexEntity_HasDynamicSubclass_" data-uid="ACadSharp.Entities.InventorComplexEntity.HasDynamicSubclass*"></a>
+
+  <h3 id="ACadSharp_Entities_InventorComplexEntity_HasDynamicSubclass" data-uid="ACadSharp.Entities.InventorComplexEntity.HasDynamicSubclass">
+  HasDynamicSubclass
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L19"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Flag that indicates if this object has a dynamic dxf sublcass.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public override bool HasDynamicSubclass { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="ACadSharp_Entities_InventorComplexEntity_ObjectName_" data-uid="ACadSharp.Entities.InventorComplexEntity.ObjectName*"></a>
 
   <h3 id="ACadSharp_Entities_InventorComplexEntity_ObjectName" data-uid="ACadSharp.Entities.InventorComplexEntity.ObjectName">
   ObjectName
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L21"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>The CAD class name of an object.</p>
@@ -337,7 +398,7 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
 
   <h3 id="ACadSharp_Entities_InventorComplexEntity_ObjectType" data-uid="ACadSharp.Entities.InventorComplexEntity.ObjectType">
   ObjectType
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L16"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L20"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Get the object type.</p>
@@ -369,7 +430,7 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
 
   <h3 id="ACadSharp_Entities_InventorComplexEntity_Primitives" data-uid="ACadSharp.Entities.InventorComplexEntity.Primitives">
   Primitives
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L25"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Displayed lines and arcs. Null when the native payload could not be decoded.</p>
@@ -401,7 +462,7 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
 
   <h3 id="ACadSharp_Entities_InventorComplexEntity_SubclassMarker" data-uid="ACadSharp.Entities.InventorComplexEntity.SubclassMarker">
   SubclassMarker
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L18"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L22"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Object Subclass marker.</p>
@@ -437,7 +498,7 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
 
   <h3 id="ACadSharp_Entities_InventorComplexEntity_ApplyTransform_CSMath_Transform_" data-uid="ACadSharp.Entities.InventorComplexEntity.ApplyTransform(CSMath.Transform)">
   ApplyTransform(Transform)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L62"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Apply a transform matrix to this entity.</p>
@@ -469,7 +530,7 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
 
   <h3 id="ACadSharp_Entities_InventorComplexEntity_Clone" data-uid="ACadSharp.Entities.InventorComplexEntity.Clone">
   Clone()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L40"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L54"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a new object that is a copy of the current instance.</p>
@@ -505,7 +566,7 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
 
   <h3 id="ACadSharp_Entities_InventorComplexEntity_GetBoundingBox" data-uid="ACadSharp.Entities.InventorComplexEntity.GetBoundingBox">
   GetBoundingBox()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L37"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L51"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the bounding box aligned with the axis XYZ that occupies this entity.</p>
@@ -538,7 +599,7 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
 
   <h3 id="ACadSharp_Entities_InventorComplexEntity_GetDxfClass" data-uid="ACadSharp.Entities.InventorComplexEntity.GetDxfClass">
   GetDxfClass()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L28"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L42"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets the <a class="xref" href="ACadSharp.Classes.DxfClass.html">DxfClass</a> instance associated with this class.</p>
@@ -571,7 +632,7 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
 
   <h3 id="ACadSharp_Entities_InventorComplexEntity_IsValid_ACadSharp_IO_CadFileFormat_ACadSharp_ACadVersion_System_Collections_Generic_IList_System_String___" data-uid="ACadSharp.Entities.InventorComplexEntity.IsValid(ACadSharp.IO.CadFileFormat,ACadSharp.ACadVersion,System.Collections.Generic.IList{System.String}@)">
   IsValid(CadFileFormat, ACadVersion, out IList&lt;string&gt;)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L45"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Determines whether the object is valid and can be written in a CAD file.</p>
@@ -616,7 +677,7 @@ Class InventorComplexEntity  <a class="header-action link-secondary" title="View
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L10" class="edit-link">Edit this page</a>
+          <a href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Entities/InventorComplexEntity.cs/#L11" class="edit-link">Edit this page</a>
         </div>
 
 

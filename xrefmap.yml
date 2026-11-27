@@ -15110,6 +15110,25 @@ references:
   commentId: T:ACadSharp.Entities.InventorComplexEntity
   fullName: ACadSharp.Entities.InventorComplexEntity
   nameWithType: InventorComplexEntity
+- uid: ACadSharp.Entities.InventorComplexEntity.#ctor
+  name: InventorComplexEntity()
+  href: api/ACadSharp.Entities.InventorComplexEntity.html#ACadSharp_Entities_InventorComplexEntity__ctor
+  commentId: M:ACadSharp.Entities.InventorComplexEntity.#ctor
+  name.vb: New()
+  fullName: ACadSharp.Entities.InventorComplexEntity.InventorComplexEntity()
+  fullName.vb: ACadSharp.Entities.InventorComplexEntity.New()
+  nameWithType: InventorComplexEntity.InventorComplexEntity()
+  nameWithType.vb: InventorComplexEntity.New()
+- uid: ACadSharp.Entities.InventorComplexEntity.#ctor*
+  name: InventorComplexEntity
+  href: api/ACadSharp.Entities.InventorComplexEntity.html#ACadSharp_Entities_InventorComplexEntity__ctor_
+  commentId: Overload:ACadSharp.Entities.InventorComplexEntity.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: ACadSharp.Entities.InventorComplexEntity.InventorComplexEntity
+  fullName.vb: ACadSharp.Entities.InventorComplexEntity.New
+  nameWithType: InventorComplexEntity.InventorComplexEntity
+  nameWithType.vb: InventorComplexEntity.New
 - uid: ACadSharp.Entities.InventorComplexEntity.ApplyTransform(CSMath.Transform)
   name: ApplyTransform(Transform)
   href: api/ACadSharp.Entities.InventorComplexEntity.html#ACadSharp_Entities_InventorComplexEntity_ApplyTransform_CSMath_Transform_
@@ -15168,6 +15187,19 @@ references:
   isSpec: "True"
   fullName: ACadSharp.Entities.InventorComplexEntity.GetDxfClass
   nameWithType: InventorComplexEntity.GetDxfClass
+- uid: ACadSharp.Entities.InventorComplexEntity.HasDynamicSubclass
+  name: HasDynamicSubclass
+  href: api/ACadSharp.Entities.InventorComplexEntity.html#ACadSharp_Entities_InventorComplexEntity_HasDynamicSubclass
+  commentId: P:ACadSharp.Entities.InventorComplexEntity.HasDynamicSubclass
+  fullName: ACadSharp.Entities.InventorComplexEntity.HasDynamicSubclass
+  nameWithType: InventorComplexEntity.HasDynamicSubclass
+- uid: ACadSharp.Entities.InventorComplexEntity.HasDynamicSubclass*
+  name: HasDynamicSubclass
+  href: api/ACadSharp.Entities.InventorComplexEntity.html#ACadSharp_Entities_InventorComplexEntity_HasDynamicSubclass_
+  commentId: Overload:ACadSharp.Entities.InventorComplexEntity.HasDynamicSubclass
+  isSpec: "True"
+  fullName: ACadSharp.Entities.InventorComplexEntity.HasDynamicSubclass
+  nameWithType: InventorComplexEntity.HasDynamicSubclass
 - uid: ACadSharp.Entities.InventorComplexEntity.IsValid(ACadSharp.IO.CadFileFormat,ACadSharp.ACadVersion,System.Collections.Generic.IList{System.String}@)
   name: IsValid(CadFileFormat, ACadVersion, out IList<string>)
   href: api/ACadSharp.Entities.InventorComplexEntity.html#ACadSharp_Entities_InventorComplexEntity_IsValid_ACadSharp_IO_CadFileFormat_ACadSharp_ACadVersion_System_Collections_Generic_IList_System_String___
