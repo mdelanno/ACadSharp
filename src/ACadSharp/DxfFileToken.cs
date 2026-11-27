@@ -2,6 +2,8 @@
 
 public static class DxfFileToken
 {
+	public const string AcIdBlockReference = "ACIDBLOCKREFERENCE";
+
 	public const string AcdsDataSection = "ACDSDATA";
 
 	public const string AcdsRecord = "ACDSRECORD";

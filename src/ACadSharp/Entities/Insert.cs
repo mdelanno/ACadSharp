@@ -69,6 +69,16 @@ public class Insert : Entity, IOrientable
 	/// </summary>
 	public bool IsMultiple { get { return this.RowCount > 1 || this.ColumnCount > 1; } }
 
+	/// <summary>
+	/// Gets whether this insertion was read from an Inventor ACIDBLOCKREFERENCE entity in a DWG.
+	/// </summary>
+	public bool IsInventorBlockReference { get; internal set; }
+
+	/// <summary>
+	/// Gets the handle of the viewport associated with an Inventor block reference, if present.
+	/// </summary>
+	public ulong? InventorViewportHandle { get; internal set; }
+
 	/// <inheritdoc/>
 	[DxfCodeValue(210, 220, 230)]
 	public XYZ Normal { get; set; } = XYZ.AxisZ;
