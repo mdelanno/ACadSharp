@@ -92,11 +92,21 @@ internal abstract class DxfSectionReaderBase
 				case 91:
 					value.SetValue(this._reader.ValueAsInt);
 					break;
+				case 92:
+					// Size of the date data in group 310.
+					break;
 				case 93:
 					value.Flags = this._reader.ValueAsInt;
 					break;
 				case 140:
 					value.SetValue(this._reader.ValueAsDouble);
+					break;
+				case 310 when value.ValueType == CadValueType.Date:
+					byte[] date = this._reader.ValueAsBinaryChunk;
+					if (date.Length == 16)
+					{
+						value.SetValue(CadUtils.FromSystemTime(date));
+					}
 					break;
 				case 330:
 					template.ValueHandle = this._reader.ValueAsHandle;
@@ -2482,6 +2492,9 @@ internal abstract class DxfSectionReaderBase
 				return true;
 			case 340:
 				tmp.CurrentCellTemplate.BlockRecordHandle = this._reader.ValueAsHandle;
+				return true;
+			case 344: // FIELD handle of a legacy TABLE cell.
+				tmp.CurrentCellTemplate.FieldHandle = this._reader.ValueAsHandle;
 				return true;
 			default:
 				if (!this.tryAssignCurrentValue(template.CadObject, map))

@@ -145,11 +145,11 @@ public class Field : NonGraphicalObject, IDxfClassDefined
 
 		clone.CadObjects = new List<CadObject>(this.CadObjects);
 
-		clone.Value = this.Value?.Clone();
+		clone.Value = this.Value?.CloneWithReference();
 		clone.Values = new Dictionary<string, CadValue>(StringComparer.InvariantCultureIgnoreCase);
 		foreach (var item in this.Values)
 		{
-			clone.Values.Add(item.Key, item.Value?.Clone());
+			clone.Values.Add(item.Key, item.Value?.CloneWithReference());
 		}
 
 		return clone;

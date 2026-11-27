@@ -1,4 +1,5 @@
 ﻿using ACadSharp.Entities;
+using ACadSharp.Objects;
 using ACadSharp.Tables;
 using System.Collections.Generic;
 
@@ -13,6 +14,8 @@ internal partial class CadTableEntityTemplate
 		public TableEntity.Cell Cell { get; }
 
 		public List<CadTableCellContentTemplate> ContentTemplates { get; } = new();
+
+		public ulong? FieldHandle { get; set; }
 
 		public double? FormatTextHeight { get; set; }
 
@@ -38,6 +41,11 @@ internal partial class CadTableEntityTemplate
 			else if (this.BlockRecordHandle != null && this.BlockRecordHandle != 0)
 			{
 				builder.Notify($"Block record with handle {this.BlockRecordHandle} not found for table cell.");
+			}
+
+			if (builder.TryGetCadObject<Field>(this.FieldHandle, out var field))
+			{
+				this.Cell.Contents.Add(new TableEntity.CellContent { ContentType = TableEntity.TableCellContentType.Field, Field = field });
 			}
 
 			foreach (var contentTemplate in this.ContentTemplates)

@@ -777,10 +777,7 @@ internal class DxfObjectsSectionReader : DxfSectionReaderBase
 					end = this._reader.ValueAsString.Equals("CELLCONTENT_END", StringComparison.InvariantCultureIgnoreCase);
 					break;
 				case 340:
-					if (content.ContentType == TableEntity.TableCellContentType.Field)
-						template.FieldHandle = this._reader.ValueAsHandle;
-					else
-						template.BlockRecordHandle = this._reader.ValueAsHandle;
+					template.BlockRecordHandle = this._reader.ValueAsHandle;
 					break;
 				default:
 					if (!this.tryAssignCurrentValue(content, map))

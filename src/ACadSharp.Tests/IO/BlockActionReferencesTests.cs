@@ -31,7 +31,10 @@ public class BlockActionReferencesTests
 		(BlockFlipAction action, BlockFlipParameter parameter) = this.wire(doc);
 
 		MemoryStream ms = new MemoryStream();
-		using (DxfWriter writer = new DxfWriter(ms, doc, false))
+		using (DxfWriter writer = new DxfWriter(ms, doc, false)
+		{
+			Configuration = new DxfWriterConfiguration { WriteDynamicBlockData = true }
+		})
 		{
 			writer.Write();
 		}
@@ -58,6 +61,7 @@ public class BlockActionReferencesTests
 	private (BlockFlipAction, BlockFlipParameter) find(CadDocument doc)
 	{
 		EvaluationGraph graph = doc.BlockRecords["BLOCK_FLIP_PARAMETER"].EvaluationGraph;
+		Assert.NotNull(graph);
 		var expressions = graph.Nodes.Select(n => n.Expression).ToList();
 		return (expressions.OfType<BlockFlipAction>().Single(), expressions.OfType<BlockFlipParameter>().Single());
 	}

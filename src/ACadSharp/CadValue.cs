@@ -139,10 +139,9 @@ public class CadValue
 	}
 
 	/// <summary>
-	/// Creates a copy of this value. The underlying <see cref="Value"/> is shared: it is either immutable or a
-	/// reference to a <see cref="CadObject"/> that the value points to, not one it owns.
+	/// Copies a FIELD value and preserves its reference to a CAD object.
 	/// </summary>
-	public CadValue Clone()
+	internal CadValue CloneWithReference()
 	{
 		return (CadValue)this.MemberwiseClone();
 	}
