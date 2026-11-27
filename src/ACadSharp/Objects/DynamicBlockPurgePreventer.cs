@@ -30,8 +30,10 @@ public class DynamicBlockPurgePreventer : NonGraphicalObject, IDxfClassDefined
 	[DxfCodeValue(70)]
 	public short Version { get; set; }
 
-	// Not present in dxf
-	internal BlockRecord Block { get; set; }
+	/// <summary>
+	/// Gets or sets the dynamic block that this object keeps from being purged; written in DWG only.
+	/// </summary>
+	public BlockRecord Block { get; set; }
 
 	/// <inheritdoc/>
 	public DxfClass GetDxfClass()

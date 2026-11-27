@@ -10,28 +10,29 @@ public partial class EvaluationGraph
 	public class Node
 	{
 		/// <summary>
-		/// Unknown
+		/// Index of the first edge that ends at this node, or -1.
 		/// </summary>
+		/// <remarks>Read from the graphs that AutoCAD 2025 writes.</remarks>
 		[DxfCodeValue(92)]
-		public int Data1 { get; internal set; }
+		public int Data1 { get; set; }
 
 		/// <summary>
-		/// Unknown
+		/// Index of the last edge that ends at this node, or -1.
 		/// </summary>
 		[DxfCodeValue(92)]
-		public int Data2 { get; internal set; }
+		public int Data2 { get; set; }
 
 		/// <summary>
-		/// Unknown
+		/// Index of the first edge that starts at this node, or -1.
 		/// </summary>
 		[DxfCodeValue(92)]
-		public int Data3 { get; internal set; }
+		public int Data3 { get; set; }
 
 		/// <summary>
-		/// Unknown
+		/// Index of the last edge that starts at this node, or -1.
 		/// </summary>
 		[DxfCodeValue(92)]
-		public int Data4 { get; internal set; }
+		public int Data4 { get; set; }
 
 		/// <summary>
 		/// Gets a <see cref="EvaluationExpression"/> associated with this <see cref="Node"/>.
