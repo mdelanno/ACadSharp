@@ -1,3 +1,4 @@
+using ACadSharp.Attributes;
 using ACadSharp.Classes;
 using ACadSharp.IO;
 using CSMath;
@@ -7,18 +8,31 @@ using System.Linq;
 namespace ACadSharp.Entities;
 
 /// <summary>Read-only drawing primitives from an Inventor ACIDCOMPLEXENTITY.</summary>
+[DxfName(DxfName)]
 public sealed class InventorComplexEntity : Entity, IDxfClassDefined
 {
 	public const string DxfName = "ACIDCOMPLEXENTITY";
 
 	private readonly DxfClass _class;
 
+	/// <inheritdoc/>
+	public override bool HasDynamicSubclass => true;
 	public override ObjectType ObjectType => ObjectType.UNDEFINED;
 	public override string ObjectName => DxfName;
 	public override string SubclassMarker => this._class.CppClassName;
 
 	/// <summary>Displayed lines and arcs. Null when the native payload could not be decoded.</summary>
 	public IReadOnlyList<Entity> Primitives { get; internal set; }
+
+	/// <summary>Creates an entity without a decoded Inventor payload.</summary>
+	public InventorComplexEntity() : this(new DxfClass
+	{
+		DxfName = DxfName,
+		CppClassName = DxfSubclassMarker.Entity,
+		IsAnEntity = true
+	})
+	{
+	}
 
 	internal InventorComplexEntity(DxfClass dxfClass)
 	{
