@@ -15,6 +15,8 @@ public partial class TableEntity
 	/// information, and the underlying CAD value.</remarks>
 	public class CellContent
 	{
+		/// <summary>The native field referenced by this cell content.</summary>
+		public ACadSharp.Objects.Field Field { get; set; }
 		/// <summary>
 		/// Gets the value associated with the CAD entity or property.
 		/// </summary>

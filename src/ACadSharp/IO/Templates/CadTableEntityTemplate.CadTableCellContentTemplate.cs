@@ -25,6 +25,10 @@ internal partial class CadTableEntityTemplate
 		public void Build(CadDocumentBuilder builder)
 		{
 			this.CadValueTemplate?.Build(builder);
+			if (builder.TryGetCadObject(this.FieldHandle, out ACadSharp.Objects.Field field))
+			{
+				this.Content.Field = field;
+			}
 
 			foreach (var att in this.AttTemplates)
 			{
