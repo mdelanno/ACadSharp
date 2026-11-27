@@ -3,6 +3,7 @@ using ACadSharp.Classes;
 using ACadSharp.Entities;
 using ACadSharp.Entities.AecEntities;
 using ACadSharp.Entities.Mechanical;
+using ACadSharp.Exceptions;
 using ACadSharp.IO.DWG.DwgStreamReaders;
 using ACadSharp.IO.Templates;
 using ACadSharp.Objects;
@@ -13,6 +14,7 @@ using ACadSharp.Tables.Collections;
 using ACadSharp.Types.Units;
 using ACadSharp.XData;
 using CSMath;
+using CSMath.Extensions;
 using CSUtilities.Converters;
 using System;
 using System.Collections.Generic;
@@ -5868,6 +5870,9 @@ namespace ACadSharp.IO.DWG
 				case DxfFileToken.AcmPartRef:
 					template = this.readAcmPartRef();
 					break;
+				case InventorComplexEntity.DxfName when this.R2010Plus && c.IsAnEntity:
+					template = this.readInventorComplexEntity(c);
+					break;
 				case DxfFileToken.AcmBalloon:
 					template = this.readAcmBalloon();
 					break;
@@ -7201,6 +7206,139 @@ namespace ACadSharp.IO.DWG
 			this.readCommonEntityData(template);
 
 			return template;
+		}
+
+		private CadTemplate readInventorComplexEntity(DxfClass dxfClass)
+		{
+			var entity = new InventorComplexEntity(dxfClass);
+			var template = new CadEntityTemplate(entity);
+			this.readCommonEntityData(template);
+			if (!this._textReader.IsEmpty)
+				return template;
+
+			try
+			{
+				entity.Primitives = this.readInventorComplexPrimitives();
+			}
+			catch (Exception ex) when (ex is DwgException || ex is EndOfStreamException)
+			{
+				// Keep the class and owner so the importer can name the part it could not read.
+			}
+			return template;
+		}
+
+		private IReadOnlyList<Entity> readInventorComplexPrimitives()
+		{
+			IDwgStreamReader data = this._objectReader;
+			long end = this._handleSectionOffset - 1;
+			// Each segment is two 3BDs, at least 12 bits. The first array gives the unbroken axes.
+			if (!readCount(12, out int axisCount))
+				return null;
+			for (int i = 0; i < axisCount; i++)
+			{
+				if (!readPoint(out _) || !readPoint(out _))
+					return null;
+			}
+
+			// The source arcs are continuous, like the source axes. The last array holds the visible arc fragments.
+			if (!readEmptyArray() || !readCount(22, out int sourceArcCount))
+				return null;
+			for (int i = 0; i < sourceArcCount; i++)
+			{
+				if (!readArc(out _, out _, out _, out _, out _))
+					return null;
+			}
+
+			if (!readCount(12, out int lineCount))
+				return null;
+			var primitives = new List<Entity>(lineCount);
+			for (int i = 0; i < lineCount; i++)
+			{
+				if (!readPoint(out XYZ start) || !readPoint(out XYZ finish))
+					return null;
+				primitives.Add(new Line(start, finish));
+			}
+			if (!readEmptyArray() || !readCount(22, out int arcCount))
+				return null;
+			for (int i = 0; i < arcCount; i++)
+			{
+				if (!readArc(out XYZ center, out XYZ normal, out double radius, out XYZ startVector, out double sweep)
+					|| radius <= 0 || sweep == 0 || Math.Abs(sweep) > MathHelper.TwoPI)
+					return null;
+				double normalLength = normal.GetLength();
+				if (normalLength <= 0 || double.IsInfinity(normalLength))
+					return null;
+				normal /= normalLength;
+				Matrix3 toObject = Matrix3.ArbitraryAxis(normal).Transpose();
+				XYZ start = toObject * startVector;
+				XYZ objectCenter = toObject * center;
+				if (!isFinite(start) || !isFinite(objectCenter) || (start.X == 0 && start.Y == 0))
+					return null;
+				double angle = Math.Atan2(start.Y, start.X);
+				if (sweep < 0)
+					angle += sweep;
+				angle = MathHelper.NormalizeAngleRadians(angle);
+				Entity primitive = Math.Abs(sweep) == MathHelper.TwoPI
+					? (Entity)new Circle { Center = objectCenter, Radius = radius, Normal = normal }
+					: new Arc(objectCenter, radius, angle, angle + Math.Abs(sweep)) { Normal = normal };
+				primitives.Add(primitive);
+			}
+			if (data.PositionInBits() != end)
+				return null;
+
+			// Line records carry handles. Only the null form has been qualified against AutoCAD.
+			long handleEnd = this._objectInitialPos + this._size * 8L;
+			long handleBits = handleEnd - this._handlesReader.PositionInBits();
+			long expected = (axisCount + (long)lineCount) * 8L;
+			if (handleBits < expected || handleBits >= expected + 8)
+				return null;
+			for (long i = 0; i < expected; i += 8)
+			{
+				if (this._handlesReader.ReadByte() != 0x40)
+					return null;
+			}
+			return primitives.AsReadOnly();
+
+			bool readEmptyArray() => readCount(1, out int count) && count == 0;
+
+			bool readCount(int minimumBits, out int count)
+			{
+				count = 0;
+				if (end - data.PositionInBits() < 2)
+					return false;
+				count = data.ReadBitLong();
+				long remaining = end - data.PositionInBits();
+				return remaining >= 0 && count >= 0 && count <= remaining / minimumBits;
+			}
+
+			bool readPoint(out XYZ point)
+			{
+				point = default;
+				if (end - data.PositionInBits() < 6)
+					return false;
+				point = data.Read3BitDouble();
+				return data.PositionInBits() <= end && isFinite(point);
+			}
+
+			bool isFinite(XYZ point) => !point.IsNaN() && !double.IsInfinity(point.X)
+				&& !double.IsInfinity(point.Y) && !double.IsInfinity(point.Z);
+
+			bool readDouble(out double value)
+			{
+				value = 0;
+				if (end - data.PositionInBits() < 2)
+					return false;
+				value = data.ReadBitDouble();
+				return data.PositionInBits() <= end && !double.IsNaN(value) && !double.IsInfinity(value);
+			}
+
+			bool readArc(out XYZ center, out XYZ normal, out double radius, out XYZ start, out double sweep)
+			{
+				center = normal = start = default;
+				radius = sweep = 0;
+				return readPoint(out center) && readPoint(out normal) && readDouble(out radius)
+					&& readPoint(out start) && readDouble(out sweep);
+			}
 		}
 
 		private CadTemplate readUnknownNonGraphicalObject(DxfClass dxfClass)
