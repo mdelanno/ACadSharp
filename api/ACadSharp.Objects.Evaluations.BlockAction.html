@@ -150,6 +150,12 @@ public abstract class BlockAction : BlockElement, IHandledCadObject, INamedCadOb
       <a class="xref" href="ACadSharp.Objects.Evaluations.BlockElement.html#ACadSharp_Objects_Evaluations_BlockElement_Value1071">BlockElement.Value1071</a>
     </div>
     <div>
+      <a class="xref" href="ACadSharp.Objects.Evaluations.BlockElement.html#ACadSharp_Objects_Evaluations_BlockElement_Value98">BlockElement.Value98</a>
+    </div>
+    <div>
+      <a class="xref" href="ACadSharp.Objects.Evaluations.BlockElement.html#ACadSharp_Objects_Evaluations_BlockElement_Value99">BlockElement.Value99</a>
+    </div>
+    <div>
       <a class="xref" href="ACadSharp.Objects.Evaluations.EvaluationExpression.html#ACadSharp_Objects_Evaluations_EvaluationExpression_EvaluatedValue">EvaluationExpression.EvaluatedValue</a>
     </div>
     <div>
@@ -157,12 +163,6 @@ public abstract class BlockAction : BlockElement, IHandledCadObject, INamedCadOb
     </div>
     <div>
       <a class="xref" href="ACadSharp.Objects.Evaluations.EvaluationExpression.html#ACadSharp_Objects_Evaluations_EvaluationExpression_ObjectType">EvaluationExpression.ObjectType</a>
-    </div>
-    <div>
-      <a class="xref" href="ACadSharp.Objects.Evaluations.EvaluationExpression.html#ACadSharp_Objects_Evaluations_EvaluationExpression_Value98">EvaluationExpression.Value98</a>
-    </div>
-    <div>
-      <a class="xref" href="ACadSharp.Objects.Evaluations.EvaluationExpression.html#ACadSharp_Objects_Evaluations_EvaluationExpression_Value99">EvaluationExpression.Value99</a>
     </div>
     <div>
       <a class="xref" href="ACadSharp.Objects.NonGraphicalObject.html#ACadSharp_Objects_NonGraphicalObject_OnNameChanged">NonGraphicalObject.OnNameChanged</a>
@@ -266,6 +266,43 @@ public abstract class BlockAction : BlockElement, IHandledCadObject, INamedCadOb
 </h2>
 
 
+  <a id="ACadSharp_Objects_Evaluations_BlockAction_Elements_" data-uid="ACadSharp.Objects.Evaluations.BlockAction.Elements*"></a>
+
+  <h3 id="ACadSharp_Objects_Evaluations_BlockAction_Elements" data-uid="ACadSharp.Objects.Evaluations.BlockAction.Elements">
+  Elements
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/BlockAction.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Every object the action refers to, in the order the file gives them. The file does not
+restrict this list to entities: an action refers to the parameters, grips and other actions
+it is wired to, and a production drawing had 385 such references in 118 actions - all of
+them dropped on write while only <a class="xref" href="ACadSharp.Objects.Evaluations.BlockAction.html#ACadSharp_Objects_Evaluations_BlockAction_Entities">Entities</a> was written. Objects that are
+entities appear in both lists; the writers write this list plus any entity added only to
+<a class="xref" href="ACadSharp.Objects.Evaluations.BlockAction.html#ACadSharp_Objects_Evaluations_BlockAction_Entities">Entities</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public List&lt;CadObject&gt; Elements { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.list-1">List</a>&lt;<a class="xref" href="ACadSharp.CadObject.html">CadObject</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
   <a id="ACadSharp_Objects_Evaluations_BlockAction_Entities_" data-uid="ACadSharp.Objects.Evaluations.BlockAction.Entities*"></a>
 
   <h3 id="ACadSharp_Objects_Evaluations_BlockAction_Entities" data-uid="ACadSharp.Objects.Evaluations.BlockAction.Entities">
@@ -304,7 +341,7 @@ public List&lt;Entity&gt; Entities { get; }</code></pre>
 
   <h3 id="ACadSharp_Objects_Evaluations_BlockAction_LabelPosition" data-uid="ACadSharp.Objects.Evaluations.BlockAction.LabelPosition">
   LabelPosition
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/BlockAction.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/BlockAction.cs/#L51"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets or sets the position of the action label.</p>
@@ -337,7 +374,7 @@ public XYZ LabelPosition { get; set; }</code></pre>
 
   <h3 id="ACadSharp_Objects_Evaluations_BlockAction_ParametersIds" data-uid="ACadSharp.Objects.Evaluations.BlockAction.ParametersIds">
   ParametersIds
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/BlockAction.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/BlockAction.cs/#L57"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -370,7 +407,7 @@ public List&lt;int&gt; ParametersIds { get; }</code></pre>
 
   <h3 id="ACadSharp_Objects_Evaluations_BlockAction_SubclassMarker" data-uid="ACadSharp.Objects.Evaluations.BlockAction.SubclassMarker">
   SubclassMarker
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/BlockAction.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/BlockAction.cs/#L55"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Object Subclass marker.</p>
@@ -390,6 +427,43 @@ public List&lt;int&gt; ParametersIds { get; }</code></pre>
     <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
     <dd></dd>
   </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="ACadSharp_Objects_Evaluations_BlockAction_GetReferencedObjects_" data-uid="ACadSharp.Objects.Evaluations.BlockAction.GetReferencedObjects*"></a>
+
+  <h3 id="ACadSharp_Objects_Evaluations_BlockAction_GetReferencedObjects" data-uid="ACadSharp.Objects.Evaluations.BlockAction.GetReferencedObjects">
+  GetReferencedObjects()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/BlockAction.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>The references the writers put in the file: <a class="xref" href="ACadSharp.Objects.Evaluations.BlockAction.html#ACadSharp_Objects_Evaluations_BlockAction_Elements">Elements</a> in file order, followed
+by any <a class="xref" href="ACadSharp.Objects.Evaluations.BlockAction.html#ACadSharp_Objects_Evaluations_BlockAction_Entities">Entities</a> member that is not already among them.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IEnumerable&lt;CadObject&gt; GetReferencedObjects()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;<a class="xref" href="ACadSharp.CadObject.html">CadObject</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+
+
 
 
 

@@ -164,7 +164,7 @@ Class EvaluationGraph.Node  <a class="header-action link-secondary" title="View 
 
   <h3 id="ACadSharp_Objects_Evaluations_EvaluationGraph_Node__ctor_ACadSharp_Objects_Evaluations_EvaluationGraph_" data-uid="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.#ctor(ACadSharp.Objects.Evaluations.EvaluationGraph)">
   Node(EvaluationGraph)
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L87"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L88"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"></div>
@@ -199,16 +199,16 @@ Class EvaluationGraph.Node  <a class="header-action link-secondary" title="View 
 
   <h3 id="ACadSharp_Objects_Evaluations_EvaluationGraph_Node_Data1" data-uid="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.Data1">
   Data1
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L15"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L16"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Unknown</p>
+  <div class="markdown level1 summary"><p>Index of the first edge that ends at this node, or -1.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 92 })]
-public int Data1 { get; }</code></pre>
+public int Data1 { get; set; }</code></pre>
   </div>
 
 
@@ -224,6 +224,9 @@ public int Data1 { get; }</code></pre>
 
 
 
+  <h4 class="section" id="ACadSharp_Objects_Evaluations_EvaluationGraph_Node_Data1_remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>Read from the graphs that AutoCAD 2025 writes.</p>
+</div>
 
 
 
@@ -232,16 +235,16 @@ public int Data1 { get; }</code></pre>
 
   <h3 id="ACadSharp_Objects_Evaluations_EvaluationGraph_Node_Data2" data-uid="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.Data2">
   Data2
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L21"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L22"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Unknown</p>
+  <div class="markdown level1 summary"><p>Index of the last edge that ends at this node, or -1.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 92 })]
-public int Data2 { get; }</code></pre>
+public int Data2 { get; set; }</code></pre>
   </div>
 
 
@@ -265,16 +268,16 @@ public int Data2 { get; }</code></pre>
 
   <h3 id="ACadSharp_Objects_Evaluations_EvaluationGraph_Node_Data3" data-uid="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.Data3">
   Data3
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L27"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L28"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Unknown</p>
+  <div class="markdown level1 summary"><p>Index of the first edge that starts at this node, or -1.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 92 })]
-public int Data3 { get; }</code></pre>
+public int Data3 { get; set; }</code></pre>
   </div>
 
 
@@ -298,16 +301,16 @@ public int Data3 { get; }</code></pre>
 
   <h3 id="ACadSharp_Objects_Evaluations_EvaluationGraph_Node_Data4" data-uid="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.Data4">
   Data4
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L33"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L34"><i class="bi bi-code-slash"></i></a>
   </h3>
 
-  <div class="markdown level1 summary"><p>Unknown</p>
+  <div class="markdown level1 summary"><p>Index of the last edge that starts at this node, or -1.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[DxfCodeValue(new int[] { 92 })]
-public int Data4 { get; }</code></pre>
+public int Data4 { get; set; }</code></pre>
   </div>
 
 
@@ -331,7 +334,7 @@ public int Data4 { get; }</code></pre>
 
   <h3 id="ACadSharp_Objects_Evaluations_EvaluationGraph_Node_Expression" data-uid="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.Expression">
   Expression
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L39"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L40"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets a <a class="xref" href="ACadSharp.Objects.Evaluations.EvaluationExpression.html">EvaluationExpression</a> associated with this <a class="xref" href="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.html">EvaluationGraph.Node</a>.</p>
@@ -364,7 +367,7 @@ public EvaluationExpression Expression { get; set; }</code></pre>
 
   <h3 id="ACadSharp_Objects_Evaluations_EvaluationGraph_Node_Flags" data-uid="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.Flags">
   Flags
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L67"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets or sets the flags of this <a class="xref" href="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.html">EvaluationGraph.Node</a>.</p>
@@ -397,7 +400,7 @@ public EvaluationGraph.NodeFlags Flags { get; set; }</code></pre>
 
   <h3 id="ACadSharp_Objects_Evaluations_EvaluationGraph_Node_Id" data-uid="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.Id">
   Id
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L73"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L74"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets or sets the index of the next <a class="xref" href="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.html">EvaluationGraph.Node</a> in the list of
@@ -431,7 +434,7 @@ public int Id { get; set; }</code></pre>
 
   <h3 id="ACadSharp_Objects_Evaluations_EvaluationGraph_Node_Index" data-uid="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.Index">
   Index
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L80"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L81"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Gets or sets the index of this <a class="xref" href="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.html">EvaluationGraph.Node</a> in the list of
@@ -469,7 +472,7 @@ public int Index { get; set; }</code></pre>
 
   <h3 id="ACadSharp_Objects_Evaluations_EvaluationGraph_Node_Clone" data-uid="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.Clone">
   Clone()
-  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L96"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary" title="View source" href="https://github.com/mdelanno/ACadSharp/blob/master/src/ACadSharp/Objects/Evaluations/EvaluationGraph.GraphNode.cs/#L97"><i class="bi bi-code-slash"></i></a>
   </h3>
 
   <div class="markdown level1 summary"><p>Creates a deep copy of this <a class="xref" href="ACadSharp.Objects.Evaluations.EvaluationGraph.Node.html">EvaluationGraph.Node</a>.</p>
