@@ -15,6 +15,8 @@ internal class CadMLeaderTemplate : CadEntityTemplate<MultiLeader>
 
 	public ulong BlockContentHandle { get; set; }
 
+	public MultiLeader.BlockAttribute CurrentBlockAttribute { get; set; }
+
 	public CadMLeaderAnnotContextTemplate CadMLeaderAnnotContextTemplate { get; set; }
 
 	public ulong? LeaderLineTypeHandle { get; set; }

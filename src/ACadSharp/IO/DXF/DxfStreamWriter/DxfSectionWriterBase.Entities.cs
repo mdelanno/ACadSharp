@@ -1283,6 +1283,7 @@ internal abstract partial class DxfSectionWriterBase
 		this._writer.Write(290, multiLeader.EnableLanding);
 		this._writer.Write(291, multiLeader.EnableDogleg);
 		this._writer.Write(41, multiLeader.LandingDistance);
+		this._writer.WriteHandle(342, multiLeader.Arrowhead);
 		this._writer.Write(42, multiLeader.ArrowheadSize);
 		this._writer.Write(172, (short)multiLeader.ContentType);
 		this._writer.WriteHandle(343, multiLeader.TextStyle);
@@ -1295,13 +1296,26 @@ internal abstract partial class DxfSectionWriterBase
 
 		this._writer.Write(292, multiLeader.TextFrame);
 
+		this._writer.WriteHandle(344, multiLeader.BlockContent);
+
 		this._writer.WriteCmColor(93, multiLeader.BlockContentColor);
 
 		this._writer.Write(10, multiLeader.BlockContentScale);
 
-		this._writer.Write(43, multiLeader.BlockContentRotation);
+		//	Degrees in DXF, as the reader expects (IsAngle on BlockContentRotation).
+		this._writer.Write(43, MathHelper.RadToDeg(multiLeader.BlockContentRotation, normalize: false));
 		this._writer.Write(176, (short)multiLeader.BlockContentConnection);
 		this._writer.Write(293, multiLeader.EnableAnnotationScale);
+
+		//	Block attributes, as AutoCAD writes them after the annotation scale flag: definition handle, index, width, text.
+		foreach (MultiLeader.BlockAttribute blockAttribute in multiLeader.BlockAttributes)
+		{
+			this._writer.WriteHandle(330, blockAttribute.AttributeDefinition);
+			this._writer.Write(177, blockAttribute.Index);
+			this._writer.Write(44, blockAttribute.Width);
+			this._writer.Write(302, blockAttribute.Text);
+		}
+
 		this._writer.Write(294, multiLeader.TextDirectionNegative);
 		this._writer.Write(178, multiLeader.TextAligninIPE);
 		this._writer.Write(179, multiLeader.TextAttachmentPoint);
@@ -1360,6 +1374,30 @@ internal abstract partial class DxfSectionWriterBase
 		this._writer.Write(295, contextData.WordBreak);
 
 		this._writer.Write(296, contextData.HasContentsBlock);
+
+		if (contextData.HasContentsBlock)
+		{
+			//	Block content, as AutoCAD writes it: the block, its placement and the complete transformation matrix (16 values).
+			this._writer.WriteHandle(341, contextData.BlockContent);
+			this._writer.Write(14, contextData.BlockContentNormal);
+			this._writer.Write(15, contextData.BlockContentLocation);
+			this._writer.Write(16, contextData.BlockContentScale);
+			//	Degrees in DXF, as the reader expects (IsAngle on BlockContentRotation).
+			this._writer.Write(46, MathHelper.RadToDeg(contextData.BlockContentRotation, normalize: false));
+			this._writer.WriteCmColor(93, contextData.BlockContentColor);
+
+			Matrix4 m4 = contextData.TransformationMatrix;
+			foreach (double value in new[]
+			{
+				m4.M00, m4.M10, m4.M20, m4.M30,
+				m4.M01, m4.M11, m4.M21, m4.M31,
+				m4.M02, m4.M12, m4.M22, m4.M32,
+				m4.M03, m4.M13, m4.M23, m4.M33
+			})
+			{
+				this._writer.Write(47, value);
+			}
+		}
 
 		this._writer.Write(110, contextData.BasePoint);
 

@@ -9,6 +9,11 @@ namespace ACadSharp.IO.Templates
 	{
 		public ulong BlockRecordHandle { get; internal set; }
 
+		/// <summary>
+		/// The 16 values of the block content transformation matrix read from DXF (code 47), in the order they are written.
+		/// </summary>
+		public List<double> TransformationMatrixValues { get; } = new List<double>();
+
 		public IList<LeaderLineTemplate> LeaderLineTemplates { get; } = new List<LeaderLineTemplate>();
 
 		public ulong TextStyleHandle { get; internal set; }
@@ -30,6 +35,10 @@ namespace ACadSharp.IO.Templates
 			if (builder.TryGetCadObject(this.BlockRecordHandle, out BlockRecord annotContextBlockRecord))
 			{
 				annotContext.BlockContent = annotContextBlockRecord;
+			}
+			if (this.TransformationMatrixValues.Count == 16)
+			{
+				annotContext.TransformationMatrix = new CSMath.Matrix4(this.TransformationMatrixValues.ToArray());
 			}
 
 			foreach (LeaderLineTemplate leaderLineSubTemplate in this.LeaderLineTemplates)
