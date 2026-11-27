@@ -129,7 +129,11 @@ internal abstract class CadTemplate : ICadObjectTemplate
 
 		while (template != null)
 		{
-			yield return (T)template.CadObject;
+			if (template.CadObject is not Insert { IsInventorBlockReference: true }
+				|| builder.TryGetCadObject(template.CadObject.Handle, out Entity _))
+			{
+				yield return (T)template.CadObject;
+			}
 
 			if (template.CadObject.Handle == endHandle)
 			{

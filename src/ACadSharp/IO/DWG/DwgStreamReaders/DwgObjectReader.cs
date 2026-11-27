@@ -5862,6 +5862,9 @@ namespace ACadSharp.IO.DWG
 
 			switch (c.DxfName)
 			{
+				case DxfFileToken.AcIdBlockReference:
+					// Normalize to INSERT while preserving the Inventor viewport for readers.
+					return this.readInsert(isInventor: true);
 				case DxfFileToken.AcmPartRef:
 					template = this.readAcmPartRef();
 					break;
@@ -7214,14 +7217,36 @@ namespace ACadSharp.IO.DWG
 
 		#region Insert methods
 
-		private CadTemplate readInsert()
+		private CadTemplate readInsert(bool isInventor = false)
 		{
-			CadInsertTemplate template = new CadInsertTemplate(new Insert());
+			Insert insert = new Insert { IsInventorBlockReference = isInventor };
+			CadInsertTemplate template = new CadInsertTemplate(insert);
 
 			this.readInsertCommonData(template);
 			this.readInsertCommonHandles(template);
 
+			if (isInventor)
+				insert.InventorViewportHandle = this.readInventorViewportHandle(insert.Handle);
+
 			return template;
+		}
+
+		private ulong? readInventorViewportHandle(ulong insertHandle)
+		{
+			// The optional viewport follows the standard INSERT handles, including SEQEND.
+			// Only read a complete handle within this object, before the final bit padding.
+			long position = this._handlesReader.PositionInBits();
+			long remainingBytes = (this._objectInitialPos + 8L * this._size - position) / 8;
+			if (remainingBytes < 1 || remainingBytes > 9)
+				return null;
+
+			byte descriptor = this._handlesReader.ReadByte();
+			if ((descriptor & 0x0F) != remainingBytes - 1 || (descriptor >> 4) is not (<= 6 or 8 or 10 or 12))
+				return null;
+
+			this._handlesReader.SetPositionInBits(position);
+			ulong handle = this.handleReference(insertHandle);
+			return handle == 0 ? null : handle;
 		}
 
 		private void readInsertCommonData(CadInsertTemplate template)
@@ -7299,7 +7324,7 @@ namespace ACadSharp.IO.DWG
 			//Common:
 			//Common Entity Handle Data
 			//H 2 BLOCK HEADER(hard pointer)
-			template.BlockHeaderHandle = this.handleReference();
+			template.BlockHeaderHandle = this.handleReference(template.CadObject.Handle);
 
 			if (!template.HasAtts)
 				return;
