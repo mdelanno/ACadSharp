@@ -10,7 +10,7 @@ internal class CadObjectReferenceHandler<TKey, TValue>
 {
 	private readonly Dictionary<TKey, HashSet<ReferenceHolder>> _references = new();
 
-	private readonly Dictionary<CadObject, ReferenceHolder> _referencesByOwner = new();
+	private readonly Dictionary<CadObject, ReferenceHolder> _referencesByOwner = new(CadObjectIdentityComparer<CadObject>.Instance);
 
 	public CadObjectReferenceHandler()
 	{
@@ -81,6 +81,14 @@ internal class CadObjectReferenceHandler<TKey, TValue>
 		{
 			this.Owner = owner;
 			this.AssignTo = assignTo;
+		}
+
+		/// <remarks>
+		/// Equality stays by reference; only the hash is taken from the owner, see <see cref="CadObject.IdentityHash"/>.
+		/// </remarks>
+		public override int GetHashCode()
+		{
+			return this.Owner.IdentityHash;
 		}
 	}
 }
