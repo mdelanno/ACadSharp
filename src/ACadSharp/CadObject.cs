@@ -52,6 +52,37 @@ public abstract class CadObject : IHandledCadObject
 	public ulong Handle { get; internal set; }
 
 	/// <summary>
+	/// Hash code that identifies this instance in the internal collections, see <see cref="CadObjectIdentityComparer{T}"/>.
+	/// </summary>
+	/// <remarks>
+	/// <see cref="object.GetHashCode"/> is not overridden. This value is a sequence number assigned on first use.
+	/// </remarks>
+	internal int IdentityHash
+	{
+		get
+		{
+			int hash = this._identityHash;
+			if (hash != 0)
+			{
+				return hash;
+			}
+
+			hash = System.Threading.Interlocked.Increment(ref _lastIdentityHash);
+			if (hash == 0)
+			{
+				hash = System.Threading.Interlocked.Increment(ref _lastIdentityHash);
+			}
+
+			int previous = System.Threading.Interlocked.CompareExchange(ref this._identityHash, hash, 0);
+			return previous == 0 ? hash : previous;
+		}
+	}
+
+	private static int _lastIdentityHash;
+
+	private int _identityHash;
+
+	/// <summary>
 	/// Flag that indicates if this object has a dynamic dxf sublcass.
 	/// </summary>
 	public virtual bool HasDynamicSubclass { get { return false; } }
@@ -177,6 +208,7 @@ public abstract class CadObject : IHandledCadObject
 		CadObject clone = (CadObject)this.MemberwiseClone();
 
 		clone.Handle = 0;
+		clone._identityHash = 0;
 
 		clone.Document = null;
 		clone.Owner = null;
