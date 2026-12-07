@@ -37,7 +37,7 @@ public class CadObjectCollection<T> : IObservableCadCollection<T>
 	/// </summary>
 	public CadObject Owner { get; }
 
-	protected readonly HashSet<T> _entries = new HashSet<T>();
+	protected readonly HashSet<T> _entries = new HashSet<T>(CadObjectIdentityComparer<T>.Instance);
 
 	/// <summary>
 	/// Default constructor for a <see cref="CadObjectCollection{T}"/> with it's owner assigned.
